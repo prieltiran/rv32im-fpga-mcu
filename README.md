@@ -17,13 +17,13 @@ Starting from the course's single-cycle RV32IM core, we extended it into a full 
 
 ```mermaid
 flowchart LR
-    CLK[50 MHz board clock] --> CT[Clock Tree<br/>PLLs]
-    CT -- MCLK 25 MHz --> CORE[RV32IM single-cycle core<br/>ITCM / DTCM]
-    CT -- DIVCLK 75 MHz --> DIV[Divider accelerator<br/>32 cycles]
-    CT -- SMCLK 25 MHz --> PER
-    CORE <-->|CDC request and result| DIV
-    CORE <-->|memory-mapped bus| PER[Peripherals<br/>GPIO, Basic Timer, Interrupt Controller]
-    PER -- INTR / INTA --> CORE
+    CLK[50 MHz clock] --> CT[Clock Tree]
+    CT -- MCLK 25 MHz --> CORE[RV32IM core]
+    CT -- DIVCLK 75 MHz --> DIV[Divider]
+    CT -- SMCLK 25 MHz --> PER[Peripherals]
+    CORE <-->|CDC| DIV
+    CORE <-->|MMIO bus| PER
+    PER -- interrupts --> CORE
 ```
 
 ## Results
